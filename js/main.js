@@ -131,11 +131,25 @@ if (workWrap && finePointer && !reduceMotion) {
   const layer = document.createElement('div');
   layer.className = 'work-spotlight';
   workWrap.appendChild(layer);
+
+  // Cache the rect outside the move handler so the hot path never reads layout.
+  let rect = workWrap.getBoundingClientRect();
+  const refreshRect = () => { rect = workWrap.getBoundingClientRect(); };
+  window.addEventListener('resize', refreshRect);
+  window.addEventListener('scroll', refreshRect, { passive: true });
+
+  let sx = 0, sy = 0, queued = false;
   workWrap.addEventListener('pointermove', (e) => {
-    const r = workWrap.getBoundingClientRect();
-    layer.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    layer.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    sx = e.clientX - rect.left;
+    sy = e.clientY - rect.top;
     workWrap.classList.add('spotlight-on');
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(() => {
+        layer.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
+        queued = false;
+      });
+    }
   });
   workWrap.addEventListener('pointerleave', () => workWrap.classList.remove('spotlight-on'));
 }

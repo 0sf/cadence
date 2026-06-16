@@ -161,6 +161,7 @@ body {
   z-index: 400;
   pointer-events: none;
   box-shadow: 0 0 12px rgba(196,164,124,0.55), 0 0 2px rgba(196,164,124,0.9);
+  will-change: transform;
   transition: width 0.25s ease, height 0.25s ease,
               border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
@@ -410,17 +411,22 @@ html.cursor-ready, html.cursor-ready * { cursor: none !important; }
 /* ─── WORK SECTION ─── */
 .work-wrap { padding-block: var(--sec-v); position: relative; }
 
-/* Cursor-follow spotlight (injected by JS on fine pointers) */
+/* Cursor-follow spotlight (injected by JS on fine pointers).
+   Fixed-size circle moved via transform → GPU-composited, no per-move repaint. */
 .work-spotlight {
   position: absolute;
-  inset: 0;
+  top: 0; left: 0;
+  width: 460px;
+  height: 460px;
+  margin: -230px 0 0 -230px;   /* center the circle on the transform origin */
   z-index: 5;
   pointer-events: none;
+  border-radius: 50%;
   mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.4s ease;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(196,164,124,0.16), transparent 62%);
+  background: radial-gradient(circle, rgba(196,164,124,0.18), transparent 60%);
+  will-change: transform;
 }
 .work-wrap.spotlight-on .work-spotlight { opacity: 1; }
 
