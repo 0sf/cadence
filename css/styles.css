@@ -446,6 +446,81 @@ body {
   white-space: nowrap;
 }
 
+/* Optional repo/proof link (cards with a public repo) */
+.card-link {
+  align-self: flex-start;
+  font-family: var(--f-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-rule);
+  padding-bottom: 3px;
+  margin-bottom: 1.5rem;
+  transition: color 0.25s, border-color 0.25s;
+}
+.card-link:hover {
+  color: var(--text);
+  border-bottom-color: rgba(236,230,223,0.35);
+}
+
+/* ── Featured flagship card (full-width) ── */
+.card--feature { grid-column: 1 / -1; flex-direction: row; }
+
+.card--feature .card-media {
+  width: 48%;
+  aspect-ratio: auto;
+  min-height: 250px;
+  border-bottom: none;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.4rem, 2.5vw, 2.2rem);
+}
+.attrib-cap {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.attrib-cap b { color: var(--gold); font-weight: 400; }
+.attrib-viz { width: 100%; height: auto; overflow: visible; }
+
+.card--feature .card-body {
+  width: 52%;
+  justify-content: center;
+  padding: clamp(1.8rem, 3vw, 3rem);
+}
+.feature-role {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-rule);
+  padding: 0.34rem 0.72rem;
+  border-radius: 2px;
+  margin-bottom: 1.1rem;
+}
+.card--feature .card-name { font-size: clamp(1.9rem, 3vw, 2.3rem); }
+.card--feature .card-desc { font-size: 0.9rem; max-width: 46ch; }
+
+@media (max-width: 760px) {
+  .card--feature { flex-direction: column; }
+  .card--feature .card-media {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .card--feature .card-body { width: 100%; }
+}
+
 /* ─── ABOUT SECTION ─── */
 .about-wrap { padding-block: var(--sec-v); }
 

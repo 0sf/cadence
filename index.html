@@ -55,6 +55,83 @@
 
       <div class="work-grid" data-stagger>
 
+        <!-- Flagship — Sankalpa @ Bconic (proprietary; visual is a schematic, not client data) -->
+        <article class="card card--feature">
+          <div class="card-media">
+            <div class="attrib-cap">
+              <span>// customer_journey.attribution</span>
+              <span>multi-touch · <b>schematic</b></span>
+            </div>
+            <svg class="attrib-viz" viewBox="0 0 680 200" role="img" aria-label="Customer-journey attribution flow: ad channels converging through sessions to conversions">
+              <defs>
+                <linearGradient id="cadFlow" x1="0" x2="1">
+                  <stop offset="0" stop-color="#C4A47C" stop-opacity="0.06"/>
+                  <stop offset="1" stop-color="#C4A47C" stop-opacity="0.5"/>
+                </linearGradient>
+              </defs>
+
+              <!-- flows -->
+              <g fill="none" stroke="url(#cadFlow)">
+                <path d="M28 39 C 170 39, 200 100, 330 92"  stroke-width="14"/>
+                <path d="M28 87 C 170 87, 200 110, 330 104" stroke-width="22"/>
+                <path d="M28 133 C 170 133, 200 120, 330 128" stroke-width="10"/>
+                <path d="M28 168 C 170 168, 200 140, 330 142" stroke-width="8"/>
+                <path d="M336 104 C 470 104, 500 104, 600 104" stroke-width="38" stroke-opacity="0.4"/>
+              </g>
+
+              <!-- animated probes -->
+              <g>
+                <circle r="2.4" fill="#C4A47C">
+                  <animateMotion dur="3.6s" repeatCount="indefinite" path="M28 87 C 170 87, 200 110, 330 104 C 470 104, 500 104, 600 104"/>
+                </circle>
+                <circle r="2.4" fill="#ECE6DF">
+                  <animateMotion dur="4.4s" begin="-1.2s" repeatCount="indefinite" path="M28 39 C 170 39, 200 100, 330 92 C 470 100, 500 104, 600 104"/>
+                </circle>
+                <circle r="2.4" fill="#C4A47C">
+                  <animateMotion dur="5s" begin="-2.3s" repeatCount="indefinite" path="M28 133 C 170 133, 200 120, 330 128 C 470 112, 500 104, 600 104"/>
+                </circle>
+              </g>
+
+              <!-- source channels -->
+              <g font-family="'Space Mono', monospace">
+                <rect x="22" y="24" width="6" height="30" fill="#C4A47C"/>
+                <text x="36" y="36" font-size="9" fill="#8A827C">SEARCH</text>
+                <text x="36" y="47" font-size="9" fill="#C4A47C">412k impr.</text>
+
+                <rect x="22" y="64" width="6" height="46" fill="#C4A47C" fill-opacity="0.8"/>
+                <text x="36" y="80" font-size="9" fill="#8A827C">DISPLAY</text>
+                <text x="36" y="91" font-size="9" fill="#C4A47C">688k impr.</text>
+
+                <rect x="22" y="120" width="6" height="26" fill="#C4A47C" fill-opacity="0.65"/>
+                <text x="36" y="135" font-size="9" fill="#8A827C">META</text>
+
+                <rect x="22" y="158" width="6" height="20" fill="#C4A47C" fill-opacity="0.5"/>
+                <text x="36" y="172" font-size="9" fill="#8A827C">YOUTUBE</text>
+              </g>
+
+              <!-- sessions -->
+              <rect x="330" y="58" width="6" height="92" fill="#4A4744"/>
+              <text x="344" y="78" font-family="'Space Mono', monospace" font-size="9" fill="#8A827C">SESSIONS</text>
+              <text x="344" y="89" font-family="'Space Mono', monospace" font-size="9" fill="#C4A47C">142k visits</text>
+
+              <!-- conversion -->
+              <rect x="600" y="82" width="6" height="44" fill="#C4A47C"/>
+              <text x="592" y="76" font-family="'Space Mono', monospace" font-size="9" fill="#8A827C" text-anchor="end">CONVERSION</text>
+              <text x="592" y="100" font-family="'Space Mono', monospace" font-size="11" fill="#ECE6DF" text-anchor="end">4.8k · cvr 3.4%</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="feature-role">Lead Engineer</span>
+            <span class="card-tag">Product · Marketing Analytics</span>
+            <h3 class="card-name">Attribution Platform</h3>
+            <p class="card-desc">Lead engineer on a multi-tenant marketing-analytics SaaS. Built the customer-journey attribution system from scratch — interactive Sankey multi-touch analysis, conversion-path validation, confidence scoring and layered revenue modeling — across 15+ reporting templates spanning Search, Display, YouTube, Meta and programmatic.</p>
+            <footer class="card-foot">
+              <span class="card-stack">TypeScript · React<br>Node · Data-Viz</span>
+              <span class="card-by">Sankalpa</span>
+            </footer>
+          </div>
+        </article>
+
         <!-- Engineering / scale — Bihan (production work, visuals confidential) -->
         <article class="card card--text">
           <div class="card-media card-media--mark" aria-hidden="true">
@@ -116,9 +193,10 @@
           <div class="card-body">
             <span class="card-tag">Mobile · Health</span>
             <h3 class="card-name">Wloss</h3>
-            <p class="card-desc">Research-backed mobile health companion. Tracks calorie intake, BMI and body data — surfacing personalized, science-grounded recommendations with a considered UI throughout.</p>
+            <p class="card-desc">Research-grade mobile health companion. Logs daily intake and computes BMI, TDEE and macros from body data, then surfaces personalized, methodology-reviewed recommendations — with a considered UI throughout.</p>
+            <a class="card-link" href="https://github.com/0sf/wloss" target="_blank" rel="noopener">→ View repo</a>
             <footer class="card-foot">
-              <span class="card-stack">Flutter · Firebase<br>Figma</span>
+              <span class="card-stack">Flutter · BLoC<br>Firebase · Figma</span>
               <span class="card-by">Sankalpa</span>
             </footer>
           </div>
@@ -126,18 +204,19 @@
 
         <article class="card card--visual">
           <div class="card-media">
-            <img src="assets/work/magicthreads.png" alt="MagicThreads — screenshot" loading="lazy" onerror="this.classList.add('is-missing')">
+            <img src="assets/work/stegnotool.png" alt="StegnoTool — screenshot" loading="lazy" onerror="this.classList.add('is-missing')">
             <span class="card-media-ph" aria-hidden="true">
-              <span class="ph-mark">M</span>
+              <span class="ph-mark">S</span>
               <span class="ph-label">Screenshot</span>
             </span>
           </div>
           <div class="card-body">
-            <span class="card-tag">Tool · Content</span>
-            <h3 class="card-name">MagicThreads</h3>
-            <p class="card-desc">Transforms long-form writing into structured, numbered social threads instantly. A clean, zero-friction tool for creators who think in longform but publish in snippets.</p>
+            <span class="card-tag">Tool · Security</span>
+            <h3 class="card-name">StegnoTool</h3>
+            <p class="card-desc">Browser-side image steganography — encrypts a message and conceals it in the least-significant bits of an image, decoded by the same tool. Fully client-side; nothing ever touches a server.</p>
+            <a class="card-link" href="https://github.com/0sf/stegnotool" target="_blank" rel="noopener">→ View repo</a>
             <footer class="card-foot">
-              <span class="card-stack">React.js<br>Material UI</span>
+              <span class="card-stack">React · Context API<br>Canvas · JS</span>
               <span class="card-by">Sankalpa</span>
             </footer>
           </div>
@@ -154,7 +233,7 @@
           <div class="card-body">
             <span class="card-tag">Platform · Web3</span>
             <h3 class="card-name">BuyMeAPlainTea</h3>
-            <p class="card-desc">Crypto-native donation platform for Sri Lanka's independent creative class. Understated, fast and precisely considered — server-side rendered with Redux state management.</p>
+            <p class="card-desc">Crypto-native donation platform for Sri Lanka's independent creators — direct tips in crypto when card rails aren't an option. Server-side-rendered, share-friendly creator pages with Redux Toolkit state.</p>
             <footer class="card-foot">
               <span class="card-stack">Next.js · TypeScript<br>Chakra UI · Redux</span>
               <span class="card-by">Sankalpa</span>
@@ -195,7 +274,7 @@
             <div>
               <h3 class="member-name">Sankalpa Fernando</h3>
               <p class="member-role">Frontend Developer &amp; UX Designer</p>
-              <p class="member-bio">Designer-developer hybrid, fluent in React, Next.js and Figma. Google-certified in UX Design. Brings visual instinct to every project — from wireframe through launch — with particular depth in mobile applications, interaction design and design systems.</p>
+              <p class="member-bio">Designer-developer hybrid, fluent in React, Next.js and Figma, and Google-certified in UX Design. Brings visual instinct from wireframe through launch — deep in mobile, interaction design and design systems, and now in applied-AI tooling, from RAG systems to agent workflows.</p>
             </div>
           </div>
 

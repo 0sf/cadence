@@ -6,7 +6,7 @@ images, just save files at these EXACT paths/names (no code changes needed):
 
 WORK SCREENSHOTS  → assets/work/
   wloss.png            Wloss mobile app   (phone or app screenshot)
-  magicthreads.png     MagicThreads tool  (browser screenshot)
+  stegnotool.png       StegnoTool         (browser screenshot)
   buymeaplaintea.png   BuyMeAPlainTea     (browser screenshot)
 
   • Recommended ratio: 16:10 (e.g. 1600×1000). They're cropped to fill,
