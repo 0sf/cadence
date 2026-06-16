@@ -544,6 +544,16 @@ body {
   .card--feature .card-body { width: 100%; }
 }
 
+/* ── Compact tiles: lighter projects without a live preview ── */
+.card--small .card-media { aspect-ratio: 16 / 7; }
+.card--small .ph-mark { font-size: 2.1rem; }
+.card--small .card-body { padding: 1.1rem 1.15rem 1.2rem; }
+.card--small .card-tag { font-size: 0.5rem; margin-bottom: 0.5rem; }
+.card--small .card-name { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.card--small .card-desc { font-size: 0.72rem; line-height: 1.6; margin-bottom: 1rem; }
+.card--small .card-link { font-size: 0.5rem; margin-bottom: 1rem; }
+.card--small .card-stack { font-size: 0.5rem; }
+
 /* ─── ABOUT SECTION ─── */
 .about-wrap { padding-block: var(--sec-v); }
 
