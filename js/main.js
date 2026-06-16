@@ -68,10 +68,26 @@ if (finePointer && !reduceMotion) {
 }
 
 
-/* ── Custom cursor (fine pointers only) ── */
+/* ── Project cards: make the whole card open its primary link ── */
+document.querySelectorAll('.card').forEach(card => {
+  const link = card.querySelector('.card-link') || card.querySelector('a[href]');
+  if (!link) return;                       // e.g. cards without a destination
+  card.dataset.cursor = 'view';
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;     // a real link was clicked — let it be
+    if (link.target === '_blank') window.open(link.href, '_blank', 'noopener');
+    else window.location.href = link.href;
+  });
+});
+
+
+/* ── Custom cursor — contextual (fine pointers only) ── */
 const cursor = document.getElementById('cursor');
 if (cursor && finePointer && !reduceMotion) {
   document.documentElement.classList.add('cursor-ready');
+  const cursorLabel = cursor.querySelector('.cursor-label');
+
   let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
   window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
   (function trail() {
@@ -80,12 +96,79 @@ if (cursor && finePointer && !reduceMotion) {
     cursor.style.transform = `translate(${cx}px, ${cy}px) translate(-50%, -50%)`;
     requestAnimationFrame(trail);
   })();
-  document.querySelectorAll('a, button, .card').forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
+
+  // First match wins — external/email links read as "↗", project cards as "View".
+  const cursorRules = [
+    { test: el => el.closest('a[target="_blank"], a[href^="mailto"]'), label: '↗' },
+    { test: el => el.closest('[data-cursor="view"]'),                  label: 'View' },
+    { test: el => el.closest('a, button'),                            label: '' },
+  ];
+  document.addEventListener('pointerover', (e) => {
+    const rule = cursorRules.find(r => r.test(e.target));
+    if (!rule) {
+      cursor.classList.remove('is-hover', 'is-label');
+      cursorLabel.textContent = '';
+      return;
+    }
+    if (rule.label) {
+      cursor.classList.add('is-label');
+      cursor.classList.remove('is-hover');
+      cursorLabel.textContent = rule.label;
+    } else {
+      cursor.classList.add('is-hover');
+      cursor.classList.remove('is-label');
+      cursorLabel.textContent = '';
+    }
   });
 } else if (cursor) {
   cursor.remove();
+}
+
+
+/* ── Work grid: cursor-follow spotlight ── */
+const workWrap = document.querySelector('.work-wrap');
+if (workWrap && finePointer && !reduceMotion) {
+  const layer = document.createElement('div');
+  layer.className = 'work-spotlight';
+  workWrap.appendChild(layer);
+  workWrap.addEventListener('pointermove', (e) => {
+    const r = workWrap.getBoundingClientRect();
+    layer.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    layer.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    workWrap.classList.add('spotlight-on');
+  });
+  workWrap.addEventListener('pointerleave', () => workWrap.classList.remove('spotlight-on'));
+}
+
+
+/* ── Section titles: word-by-word mask reveal ── */
+if (!reduceMotion) {
+  const titles = document.querySelectorAll('.sec-title, .contact-headline');
+  titles.forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    el.classList.add('title-reveal');
+    words.forEach((w, i) => {
+      const wrap = document.createElement('span');
+      wrap.className = 'tr-word';
+      const inner = document.createElement('span');
+      inner.className = 'tr-word-inner';
+      inner.textContent = w;
+      inner.style.transitionDelay = (i * 0.06) + 's';
+      wrap.appendChild(inner);
+      el.appendChild(wrap);
+      el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  const titleObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-revealed');
+      titleObs.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  titles.forEach(el => titleObs.observe(el));
 }
 
 

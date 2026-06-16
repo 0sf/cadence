@@ -183,6 +183,31 @@ body {
   background: rgba(196,164,124,0.16);
   box-shadow: 0 0 18px rgba(196,164,124,0.7), 0 0 3px rgba(196,164,124,1);
 }
+
+/* Contextual label state (View / ↗) */
+.cursor-label {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--f-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.cursor.is-label {
+  width: 66px;
+  height: 66px;
+  border-color: var(--gold);
+  background: rgba(196,164,124,0.18);
+  box-shadow: 0 0 22px rgba(196,164,124,0.6), 0 0 3px rgba(196,164,124,1);
+}
+.cursor.is-label .cursor-label { opacity: 1; }
+.cursor.is-label::after { opacity: 0; }       /* hide center dot under a label */
+.cursor::after { transition: opacity 0.2s ease; }
 /* Hide native cursor only once JS confirms a fine pointer */
 html.cursor-ready, html.cursor-ready * { cursor: none !important; }
 
@@ -334,6 +359,29 @@ html.cursor-ready, html.cursor-ready * { cursor: none !important; }
 }
 [data-stagger] > *.visible { opacity: 1; transform: none; }
 
+/* ─── TITLE WORD REVEAL ─── */
+.title-reveal .tr-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;   /* room for descenders inside the mask */
+  margin-bottom: -0.12em;
+}
+.title-reveal .tr-word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.title-reveal.is-revealed .tr-word-inner { transform: none; }
+
+/* ─── FOCUS VISIBLE (keyboard) ─── */
+/* Native cursor is hidden, so keyboard focus must be unmistakable */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 /* ─── SECTION HEADER (shared) ─── */
 .sec-header {
   display: flex;
@@ -360,7 +408,21 @@ html.cursor-ready, html.cursor-ready * { cursor: none !important; }
 }
 
 /* ─── WORK SECTION ─── */
-.work-wrap { padding-block: var(--sec-v); }
+.work-wrap { padding-block: var(--sec-v); position: relative; }
+
+/* Cursor-follow spotlight (injected by JS on fine pointers) */
+.work-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(196,164,124,0.16), transparent 62%);
+}
+.work-wrap.spotlight-on .work-spotlight { opacity: 1; }
 
 /* 1-px grid-line technique: grid bg shows through gaps */
 .work-grid {
