@@ -12,10 +12,17 @@
 </head>
 <body>
 
+<!-- Scroll progress + custom cursor (progressively enhanced) -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="cursor" class="cursor" aria-hidden="true"></div>
+
 <!-- ── NAVIGATION ──────────────────────────────── -->
 <nav id="nav" aria-label="Main navigation">
   <a class="nav-logo" href="#top">CADENCE</a>
-  <ul class="nav-links" role="list">
+  <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+    <span></span><span></span>
+  </button>
+  <ul id="nav-menu" class="nav-links" role="list">
     <li><a href="#work">Work</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#capabilities">Capabilities</a></li>

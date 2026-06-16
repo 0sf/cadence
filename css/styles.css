@@ -106,6 +106,86 @@ body {
 
 .nav-links a:hover { color: var(--text); }
 
+/* Active section (scrollspy) */
+.nav-links a {
+  position: relative;
+}
+.nav-links a.active { color: var(--gold); }
+
+/* Hamburger toggle — hidden on desktop */
+.nav-toggle {
+  display: none;
+  position: relative;
+  z-index: 210;
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  height: 1.5px;
+  background: var(--gold);
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+.nav-toggle span:nth-child(1) { top: 11px; }
+.nav-toggle span:nth-child(2) { top: 18px; }
+#nav.menu-open .nav-toggle span:nth-child(1) { transform: translateY(3.5px) rotate(45deg); }
+#nav.menu-open .nav-toggle span:nth-child(2) { transform: translateY(-3.5px) rotate(-45deg); }
+
+/* ─── SCROLL PROGRESS ─── */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-rule), var(--gold));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 300;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  z-index: 400;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(196,164,124,0.55), 0 0 2px rgba(196,164,124,0.9);
+  transition: width 0.25s ease, height 0.25s ease,
+              border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+/* Bright center dot so the pointer is always easy to find */
+.cursor::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 6px rgba(196,164,124,0.9);
+}
+.cursor.is-hover {
+  width: 48px;
+  height: 48px;
+  border-color: var(--gold);
+  background: rgba(196,164,124,0.16);
+  box-shadow: 0 0 18px rgba(196,164,124,0.7), 0 0 3px rgba(196,164,124,1);
+}
+/* Hide native cursor only once JS confirms a fine pointer */
+html.cursor-ready, html.cursor-ready * { cursor: none !important; }
+
 /* ─── HERO ─── */
 .hero {
   position: relative;
@@ -478,7 +558,12 @@ body {
 }
 
 /* ── Featured flagship card (full-width) ── */
-.card--feature { grid-column: 1 / -1; flex-direction: row; }
+.card--feature {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  transition: background 0.3s ease, transform 0.2s ease;
+  transform-style: preserve-3d;
+}
 
 .card--feature .card-media {
   width: 48%;
@@ -659,14 +744,45 @@ body {
   gap: 1px;
   background: var(--border-light);
   border: 1px solid var(--border-light);
+  counter-reset: cap;
 }
 
 .cap-cell {
+  position: relative;
   background: var(--surface);
-  padding: 2rem 1.75rem;
+  padding: 2rem 1.75rem 2.4rem;
   transition: background 0.25s;
 }
 .cap-cell:hover { background: var(--surface-2); }
+
+/* Index numeral, top-right */
+.cap-cell::before {
+  counter-increment: cap;
+  content: counter(cap, decimal-leading-zero);
+  position: absolute;
+  top: 1.5rem;
+  right: 1.6rem;
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+/* Gold underline grows on hover */
+.cap-cell::after {
+  content: '';
+  position: absolute;
+  left: 1.75rem;
+  bottom: 1.5rem;
+  height: 1px;
+  width: 0;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.cap-cell:hover::before { color: var(--gold); }
+.cap-cell:hover::after { width: 30px; }
+.cap-cell:hover .cap-title { color: var(--gold); }
+.cap-title { transition: color 0.25s ease; }
 
 .cap-category {
   font-family: var(--f-mono);
@@ -814,7 +930,30 @@ body {
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .cap-grid  { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
-  .nav-links { display: none; }
+
+  .nav-toggle { display: block; }
+
+  /* Full-screen overlay menu */
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.75rem;
+    background: rgba(9,8,7,0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+  #nav.menu-open .nav-links { opacity: 1; visibility: visible; }
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.28em;
+    color: var(--text-mid);
+  }
 }
 
 @media (max-width: 560px) {
