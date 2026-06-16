@@ -511,11 +511,21 @@ body {
 .card--feature .card-name { font-size: clamp(1.9rem, 3vw, 2.3rem); }
 .card--feature .card-desc { font-size: 0.9rem; max-width: 46ch; }
 
+/* Alternating banner: media on the right */
+.card--feature.reverse { flex-direction: row-reverse; }
+.card--feature.reverse .card-media {
+  border-right: none;
+  border-left: 1px solid var(--border);
+}
+
 @media (max-width: 760px) {
-  .card--feature { flex-direction: column; }
-  .card--feature .card-media {
+  .card--feature,
+  .card--feature.reverse { flex-direction: column; }
+  .card--feature .card-media,
+  .card--feature.reverse .card-media {
     width: 100%;
     border-right: none;
+    border-left: none;
     border-bottom: 1px solid var(--border);
   }
   .card--feature .card-body { width: 100%; }

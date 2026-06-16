@@ -55,8 +55,87 @@
 
       <div class="work-grid" data-stagger>
 
-        <!-- Flagship — Sankalpa @ Bconic (proprietary; visual is a schematic, not client data) -->
+        <!-- Flagship — Bihan @ Creately (proprietary; visual is a schematic of the collaborative canvas) -->
         <article class="card card--feature">
+          <div class="card-media">
+            <div class="attrib-cap">
+              <span>// live_canvas.session</span>
+              <span>realtime · <b>3 online</b></span>
+            </div>
+            <svg class="attrib-viz" viewBox="0 0 680 200" role="img" aria-label="Real-time collaborative canvas: connected diagram nodes with live collaborator cursors">
+              <defs>
+                <pattern id="cadDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="1.3" cy="1.3" r="1.3" fill="#2A2826"/>
+                </pattern>
+                <marker id="cadArrow" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+                  <path d="M0 0 L6 3 L0 6 Z" fill="#C4A47C" fill-opacity="0.7"/>
+                </marker>
+              </defs>
+
+              <!-- infinite canvas dot grid -->
+              <rect width="680" height="200" fill="url(#cadDots)" opacity="0.6"/>
+
+              <!-- connectors -->
+              <g fill="none" stroke="#C4A47C" stroke-opacity="0.5" stroke-width="1.4">
+                <path d="M170 60 C 215 60, 215 113, 250 115" marker-end="url(#cadArrow)"/>
+                <path d="M384 110 C 432 104, 436 58, 470 56" marker-end="url(#cadArrow)"/>
+                <path d="M384 122 C 432 130, 436 142, 470 142" marker-end="url(#cadArrow)"/>
+              </g>
+
+              <!-- nodes -->
+              <g font-family="'Space Mono', monospace" font-size="10">
+                <rect x="48" y="40" width="122" height="40" rx="4" fill="rgba(196,164,124,0.06)" stroke="#C4A47C" stroke-opacity="0.55"/>
+                <text x="109" y="64" fill="#ECE6DF" text-anchor="middle">Discovery</text>
+
+                <rect x="250" y="94" width="134" height="42" rx="4" fill="rgba(196,164,124,0.09)" stroke="#C4A47C" stroke-opacity="0.75"/>
+                <text x="317" y="119" fill="#ECE6DF" text-anchor="middle">Build</text>
+
+                <rect x="470" y="36" width="150" height="40" rx="4" fill="rgba(196,164,124,0.06)" stroke="#C4A47C" stroke-opacity="0.55"/>
+                <text x="545" y="60" fill="#ECE6DF" text-anchor="middle">Real-time sync</text>
+
+                <rect x="470" y="122" width="150" height="40" rx="4" fill="rgba(196,164,124,0.06)" stroke="#C4A47C" stroke-opacity="0.55"/>
+                <text x="545" y="146" fill="#ECE6DF" text-anchor="middle">Ship</text>
+              </g>
+
+              <!-- selection handles on active (Build) node -->
+              <g fill="#C4A47C">
+                <rect x="247.5" y="91.5" width="5" height="5"/>
+                <rect x="381.5" y="91.5" width="5" height="5"/>
+                <rect x="247.5" y="133.5" width="5" height="5"/>
+                <rect x="381.5" y="133.5" width="5" height="5"/>
+              </g>
+
+              <!-- collaborator cursor (static, with tag) -->
+              <g>
+                <path d="M150 96 L150 116 L156 110 L160 119 L164 117 L160 108 L168 108 Z" fill="#ECE6DF"/>
+                <rect x="166" y="110" width="42" height="14" rx="3" fill="#ECE6DF"/>
+                <text x="187" y="120" font-family="'Space Mono', monospace" font-size="8" fill="#090807" text-anchor="middle">maya</text>
+              </g>
+
+              <!-- collaborator cursor (animated) -->
+              <g>
+                <path d="M0 0 L0 20 L6 14 L10 23 L14 21 L10 12 L18 12 Z" fill="#C4A47C"/>
+                <rect x="16" y="14" width="44" height="14" rx="3" fill="#C4A47C"/>
+                <text x="38" y="24" font-family="'Space Mono', monospace" font-size="8" fill="#090807" text-anchor="middle">bihan</text>
+                <animateMotion dur="6s" repeatCount="indefinite"
+                  path="M300 150 C 360 60, 200 40, 120 70 C 240 120, 420 150, 470 150"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="feature-role">Frontend Engineer</span>
+            <span class="card-tag">Product · Visual Collaboration</span>
+            <h3 class="card-name">Creately</h3>
+            <p class="card-desc">Engineered pixel-perfect, high-performance canvas interfaces for a real-time visual collaboration platform used by millions of teams worldwide. Multiplayer editing on an infinite smart canvas — diagrams, whiteboards and work management — built to stay fluid under scale.</p>
+            <footer class="card-foot">
+              <span class="card-stack">React · Node.js<br>MongoDB · AWS</span>
+              <span class="card-by">Bihan</span>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Flagship — Sankalpa @ Bconic (proprietary; visual is a schematic, not client data) -->
+        <article class="card card--feature reverse">
           <div class="card-media">
             <div class="attrib-cap">
               <span>// customer_journey.attribution</span>
@@ -133,22 +212,6 @@
         </article>
 
         <!-- Engineering / scale — Bihan (production work, visuals confidential) -->
-        <article class="card card--text">
-          <div class="card-media card-media--mark" aria-hidden="true">
-            <span class="ph-mark">C</span>
-            <span class="card-media-tag">Production · Confidential</span>
-          </div>
-          <div class="card-body">
-            <span class="card-tag">Product · Visual Collaboration</span>
-            <h3 class="card-name">Creately</h3>
-            <p class="card-desc">Engineered pixel-perfect, high-performance canvas interfaces for a real-time visual collaboration platform used by millions of teams worldwide — built to hold up under scale and delight on first click.</p>
-            <footer class="card-foot">
-              <span class="card-stack">React · Node.js<br>MongoDB · AWS</span>
-              <span class="card-by">Bihan</span>
-            </footer>
-          </div>
-        </article>
-
         <article class="card card--text">
           <div class="card-media card-media--mark" aria-hidden="true">
             <span class="ph-mark">A</span>
