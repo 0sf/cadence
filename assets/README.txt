@@ -17,6 +17,15 @@ TEAM PHOTOS  → assets/team/
   sankalpa.jpg         Sankalpa headshot  (square, e.g. 400×400)
   bihan.jpg            Bihan headshot     (square, e.g. 400×400)
 
+SECTION BACKDROP  → assets/bg/
+  lake.jpg             Cinematic backdrop behind the Contact section.
+                       Wide/landscape, ideally 2000px+ wide. Sits under a
+                       heavy dark gradient + grain, so dark/moody images
+                       read best. A serene mountain-lake (Unsplash, free
+                       commercial license) ships as the default — replace
+                       freely. If the file is missing, the section falls
+                       back to a dark moody panel (still looks intentional).
+
 Note: the three commercial cards (Creately / Content Platform /
 Transcription Suite) intentionally use a "Production · Confidential"
 plate instead of a screenshot — that work is proprietary, so we show
