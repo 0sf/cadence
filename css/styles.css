@@ -707,6 +707,31 @@ html.cursor-ready, html.cursor-ready * { cursor: none !important; }
 .card--small .card-link { font-size: 0.5rem; margin-bottom: 1rem; }
 .card--small .card-stack { font-size: 0.5rem; }
 
+/* ── Sub-heading band inside the work grid (e.g. research projects) ── */
+.work-subhead {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.4rem, 2.5vw, 1.8rem) clamp(1.3rem, 2.5vw, 1.8rem);
+}
+.subhead-eyebrow {
+  font-family: var(--f-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.subhead-title {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.15;
+  color: var(--text);
+}
+
 /* ─── ABOUT SECTION ─── */
 .about-wrap { padding-block: var(--sec-v); }
 
